@@ -74,7 +74,6 @@ export default function ServicesSection() {
                   fill
                   sizes="(max-w-1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-1000 group-hover:scale-105"
-                  quality={100}
                 />
                 {/* Overlay Bleu Horizon subtil */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#2683c6]/10 to-transparent"></div>

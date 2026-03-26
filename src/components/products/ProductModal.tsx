@@ -56,12 +56,15 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
               {/* Image avec Overlay Pro */}
               <div className="relative w-full aspect-square overflow-hidden group border-b border-zinc-100">
                 <Image
-                  src={product.image}
-                  alt={product.name}
-                  fill
-                  className="object-cover transition-transform duration-1000 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, 45vw"
-                  priority
+                src={product.image}
+                alt={product.name}
+                fill
+                className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                // Si tu as 2 colonnes sur Desktop : 45vw est bien.
+                // Si tu as 3 colonnes sur Desktop : utilise 33vw.
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                // N'utilise priority que pour le "Hero" ou les premiers items
+                
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a192f]/5 to-transparent pointer-events-none" />
               </div>
