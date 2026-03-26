@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bars3BottomRightIcon, XMarkIcon } from '@heroicons/react/24/outline';
-// Import du service WhatsApp (assure-toi que le chemin est correct selon ton projet)
 import { sendWhatsAppMessage } from '@/utils/whatsappService';
 
 const navLinks = [
@@ -24,14 +23,12 @@ export default function Header() {
 
   const isHeroPage = pathname === '/' || pathname === '/a-propos' || pathname === '/products';
 
-  // Gestion du scroll pour le header
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // EMPECHER LE SCROLL QUAND LE MENU EST OUVERT
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -85,7 +82,6 @@ export default function Header() {
                   ${isActive ? 'text-[#2683c6]' : textColor} hover:text-[#2683c6]`}
               >
                 {link.name}
-
                 <AnimatePresence>
                   {isActive && (
                     <motion.div 
@@ -104,7 +100,7 @@ export default function Header() {
           })}
         </nav>
 
-        {/* 3. ACTIONS AVEC CONNEXION WHATSAPP */}
+        {/* 3. ACTIONS */}
         <div className="flex items-center gap-6 xl:gap-10">
           <button 
             onClick={() => sendWhatsAppMessage('devis', { 
@@ -126,61 +122,67 @@ export default function Header() {
         </div>
       </div>
 
-      {/* OVERLAY MOBILE */}
+      {/* OVERLAY MOBILE OPTIMISÉ */}
       <AnimatePresence>
         {isOpen && (
           <motion.div 
             initial={{ x: '100%' }} 
             animate={{ x: 0 }} 
             exit={{ x: '100%' }} 
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed inset-0 z-[200] bg-[#0a192f] flex flex-col p-10 justify-between h-screen w-screen overflow-y-auto"
+            transition={{ type: "spring", damping: 30, stiffness: 200 }}
+            className="fixed inset-0 z-[200] bg-[#0a192f] flex flex-col h-screen w-screen overflow-hidden"
           >
-            <div className="flex justify-between items-center shrink-0">
+            {/* Header Menu */}
+            <div className="flex justify-between items-center p-6 sm:p-10 shrink-0">
                <div className="h-10 border border-white/20 p-1 flex items-center gap-2">
                  <img src="/logo/monya-white.png" alt="Monya" className="h-full object-contain" />
-                 <span className="text-white text-xs font-black uppercase tracking-[0.4em] italic border-l border-white/20 pl-2">Industry</span>
+                 <span className="text-white text-[9px] font-black uppercase tracking-[0.3em] italic border-l border-white/20 pl-2">Industry</span>
                </div>
                <button onClick={() => setIsOpen(false)} className="text-white p-2 border border-white/10 hover:bg-white hover:text-[#0a192f] transition-all">
                  <XMarkIcon className="w-8 h-8" />
                </button>
             </div>
 
-            <div className="flex flex-col gap-6 my-10">
-              {navLinks.map((link, i) => {
-                const isActive = pathname === link.href;
-                return (
-                  <motion.div key={link.name} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}>
-                    <Link href={link.href} onClick={() => setIsOpen(false)}
-                      className={`text-4xl md:text-6xl font-black uppercase italic tracking-tighter transition-all flex flex-col
-                        ${isActive ? 'text-[#2683c6]' : 'text-white'}`}
-                    >
-                      <div className="flex items-center gap-4">
-                        {link.name}<span className="text-[#2683c6]">.</span>
-                      </div>
-                      {isActive && (
-                        <motion.div 
-                          layoutId="activeTabMobile"
-                          className="h-[4px] bg-[#2683c6] mt-2 w-24"
-                          initial={{ width: 0 }}
-                          animate={{ width: 96 }}
-                        />
-                      )}
-                    </Link>
-                  </motion.div>
-                );
-              })}
+            {/* Liens de navigation - Scrollable si nécessaire */}
+            <div className="flex-1 overflow-y-auto px-6 sm:px-10 py-4">
+              <div className="flex flex-col gap-4 sm:gap-6">
+                {navLinks.map((link, i) => {
+                  const isActive = pathname === link.href;
+                  return (
+                    <motion.div key={link.name} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}>
+                      <Link href={link.href} onClick={() => setIsOpen(false)}
+                        className={`text-3xl sm:text-5xl md:text-6xl font-black uppercase italic tracking-tighter transition-all inline-block
+                          ${isActive ? 'text-[#2683c6]' : 'text-white'}`}
+                      >
+                        <div className="flex items-center gap-3">
+                          {link.name}<span className="text-[#2683c6]">.</span>
+                        </div>
+                        {isActive && (
+                          <motion.div 
+                            layoutId="activeTabMobile"
+                            className="h-[4px] bg-[#2683c6] mt-1 w-16 sm:w-24"
+                            initial={{ width: 0 }}
+                            animate={{ width: '100%' }}
+                          />
+                        )}
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Infos de contact réelles (Douala, BP 8838) */}
-            <div className="grid grid-cols-2 gap-10 border-t border-white/10 pt-10 shrink-0">
-              <div className="text-white font-bold tracking-tighter">
-                <p className="text-[#2683c6] text-[10px] uppercase mb-2 font-black tracking-widest">Contact</p>
-                <p className="text-sm md:text-base">+237 677 092 043</p>
-              </div>
-              <div className="text-right text-white font-bold tracking-tighter">
-                <p className="text-[#2683c6] text-[10px] uppercase mb-2 font-black tracking-widest">Base</p>
-                <p className="italic uppercase text-[10px] md:text-xs">Douala, CM (BP 8838)</p>
+            {/* Footer de l'Overlay - Toujours visible en bas */}
+            <div className="p-6 sm:p-10 bg-[#071120] border-t border-white/10 shrink-0">
+              <div className="grid grid-cols-2 gap-6">
+                <div className="text-white font-bold tracking-tighter">
+                  <p className="text-[#2683c6] text-[8px] sm:text-[10px] uppercase mb-1 font-black tracking-widest">Ligne Directe</p>
+                  <p className="text-xs sm:text-base">+237 677 092 043</p>
+                </div>
+                <div className="text-right text-white font-bold tracking-tighter">
+                  <p className="text-[#2683c6] text-[8px] sm:text-[10px] uppercase mb-1 font-black tracking-widest">Base Opérationnelle</p>
+                  <p className="italic uppercase text-[9px] sm:text-xs leading-tight">Douala, Cameroun <br/> <span className="text-white/40">BP 8838</span></p>
+                </div>
               </div>
             </div>
           </motion.div>

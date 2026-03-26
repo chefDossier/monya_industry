@@ -28,33 +28,36 @@ export default function ContactPage() {
   };
 
   return (
+    // Conservation du pt-32 exact pour garder l'espace en haut
     <main className="bg-white pt-32 pb-20 overflow-x-hidden">
       
-      {/* 1. HEADER D'IMPACT */}
+      {/* 1. HEADER D'IMPACT - TAILLES FLUIDES */}
       <section className="max-w-7xl mx-auto px-6 mb-24">
-        <div className="relative border-l-[12px] border-[#0a192f] pl-8">
+        <div className="relative border-l-[8px] md:border-l-[12px] border-[#0a192f] pl-6 md:pl-8">
           <motion.div 
             initial={{ height: 0 }}
             animate={{ height: '100%' }}
             transition={{ duration: 0.8 }}
-            className="absolute -left-[12px] top-0 w-[40px] bg-[#2683c6] opacity-20"
+            className="absolute -left-[8px] md:-left-[12px] top-0 w-[30px] md:w-[40px] bg-[#2683c6] opacity-20"
           />
           <span className="text-[#2683c6] text-[10px] font-black uppercase tracking-[0.5em] mb-4 block">
             Département Liaison
           </span>
-          <h1 className="text-7xl md:text-9xl font-black text-[#0a192f] tracking-tighter uppercase italic leading-[0.8]">
-            Engager la <br/> <span className="text-[#2683c6]">Connexion</span>
+          {/* text-5xl sur mobile pour éviter que ça ne se cache, et text-9xl sur desktop */}
+          <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-[#0a192f] tracking-tighter uppercase italic leading-[0.9] md:leading-[0.8] break-words">
+            Engager la <br/> 
+            <span className="text-[#2683c6] inline-block mt-2 md:mt-0">Connexion</span>
           </h1>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-20">
+      <section className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20">
         
         {/* 2. FORMULAIRE TECHNIQUE */}
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-7 order-2 lg:order-1">
           <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="bg-[#f8f9fa] p-8 md:p-12 border border-zinc-100 relative group"
           >
@@ -126,7 +129,7 @@ export default function ContactPage() {
 
               <button 
                 type="submit"
-                className="group relative flex items-center gap-4 bg-[#0a192f] text-white px-10 py-5 text-[10px] font-black uppercase tracking-[0.3em] overflow-hidden transition-all hover:bg-[#2683c6]"
+                className="w-full md:w-auto group relative flex items-center justify-center md:justify-start gap-4 bg-[#0a192f] text-white px-10 py-5 text-[10px] font-black uppercase tracking-[0.3em] overflow-hidden transition-all hover:bg-[#2683c6]"
               >
                 <span className="relative z-10">Transmettre le dossier</span>
                 <PaperAirplaneIcon className="w-4 h-4 relative z-10 transition-transform group-hover:translate-x-2 group-hover:-translate-y-1" />
@@ -136,15 +139,15 @@ export default function ContactPage() {
           </motion.div>
         </div>
 
-        {/* 3. INFOS & GOOGLE MAP PRÉCISE */}
-        <div className="lg:col-span-5 space-y-12">
+        {/* 3. INFOS & MAP */}
+        <div className="lg:col-span-5 space-y-12 order-1 lg:order-2">
           <div className="space-y-8">
             <h3 className="text-[10px] font-black uppercase tracking-[0.5em] text-[#2683c6] border-b border-zinc-100 pb-4">
               Points d'accès
             </h3>
             
             <div className="flex gap-6 items-start group">
-              <div className="bg-[#f8f9fa] p-4 border border-zinc-100 group-hover:border-[#2683c6]/40 transition-colors">
+              <div className="bg-[#f8f9fa] p-4 border border-zinc-100 group-hover:border-[#2683c6]/40 transition-colors shrink-0">
                 <MapPinIcon className="w-6 h-6 text-[#0a192f]" />
               </div>
               <div>
@@ -154,7 +157,7 @@ export default function ContactPage() {
             </div>
 
             <div className="flex gap-6 items-start group">
-              <div className="bg-[#f8f9fa] p-4 border border-zinc-100 group-hover:border-[#2683c6]/40 transition-colors">
+              <div className="bg-[#f8f9fa] p-4 border border-zinc-100 group-hover:border-[#2683c6]/40 transition-colors shrink-0">
                 <PhoneIcon className="w-6 h-6 text-[#0a192f]" />
               </div>
               <div>
@@ -168,13 +171,12 @@ export default function ContactPage() {
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="relative w-full aspect-square border-8 border-[#0a192f] overflow-hidden bg-zinc-200 grayscale group shadow-2xl shadow-[#0a192f]/10"
+            className="relative w-full aspect-square border-4 md:border-8 border-[#0a192f] overflow-hidden bg-zinc-200 grayscale group shadow-2xl shadow-[#0a192f]/10"
           >
             <div className="absolute inset-0 bg-[#2683c6]/10 z-10 pointer-events-none group-hover:opacity-0 transition-opacity duration-700" />
             
-            {/* IFRAME AVEC RECHERCHE EXACTE POUR MONYA INDUSTRIE DOUALA */}
             <iframe 
-              src="https://www.google.com/maps?q=Monya+Industrie+Douala+Cameroun&output=embed" 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3979.7963364953457!2d9.702847274945037!3d4.061732695912066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1061127e7b75883d%3A0xc6d9595503259b3!2sDeido%2C%20Douala!5e0!3m2!1sfr!2scm!4v1709736450000!5m2!1sfr!2scm" 
               width="100%" 
               height="100%" 
               style={{ border: 0, filter: 'invert(90%) hue-rotate(180deg) brightness(95%) contrast(90%)' }} 
