@@ -62,7 +62,7 @@ export default function Header() {
               Monya<span className="text-[#2683c6]">.</span>
             </span>
             <span className={`text-[7px] font-medium uppercase tracking-[0.4em] mt-1 opacity-50 ${textColor}`}>
-              Industry
+              Industrie
             </span>
           </div>
         </Link>
@@ -117,7 +117,7 @@ export default function Header() {
             <div className="flex justify-between items-center p-8 shrink-0">
                <div className="h-8 flex items-center gap-3 opacity-60">
                  <img src="/logo/monya-white.png" alt="Monya" className="h-full object-contain" />
-                 <span className="text-white text-[8px] font-bold uppercase tracking-[0.5em] italic border-l border-white/20 pl-3">Industry</span>
+                 <span className="text-white text-[8px] font-bold uppercase tracking-[0.5em] italic border-l border-white/20 pl-3">Industrie</span>
                </div>
                <button onClick={() => setIsOpen(false)} className="group flex items-center gap-3">
                  <span className="text-white text-[8px] font-bold uppercase tracking-widest opacity-40 group-hover:opacity-100 transition-all">Fermer</span>
@@ -167,7 +167,7 @@ export default function Header() {
               
               <div className="flex justify-between items-center opacity-20">
                 <div className="h-[1px] flex-1 bg-white" />
-                <span className="px-4 text-[6px] text-white uppercase tracking-[1em] whitespace-nowrap">Monya Industry</span>
+                <span className="px-4 text-[6px] text-white uppercase tracking-[1em] whitespace-nowrap">Monya Industrie</span>
                 <div className="h-[1px] flex-1 bg-white" />
               </div>
             </div>
