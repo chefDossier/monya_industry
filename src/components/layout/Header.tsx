@@ -35,136 +35,116 @@ export default function Header() {
     } else {
       document.body.style.overflow = 'unset';
     }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
   }, [isOpen]);
 
   const isWhiteMode = isHeroPage && !scrolled;
   const textColor = isWhiteMode ? 'text-white' : 'text-[#0a192f]';
-  const borderColor = isWhiteMode ? 'border-white/40' : (scrolled ? 'border-[#1d6686]' : 'border-[#0a192f]');
+  const borderColor = isWhiteMode ? 'border-white/20' : 'border-[#0a192f]/10';
   const logoSrc = isWhiteMode ? '/logo/monya-white.png' : '/logo/monya-logo.png';
 
   return (
-    <header className={`fixed top-0 z-[100] w-full transition-all duration-500 ${
-      scrolled ? 'bg-white/95 backdrop-blur-md py-4 shadow-xl' : 'bg-transparent py-8'
+    <header className={`fixed top-0 z-[100] w-full transition-all duration-700 ${
+      scrolled ? 'bg-white/80 backdrop-blur-xl py-3 shadow-sm' : 'bg-transparent py-6'
     }`}>
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         
-        {/* 1. LOGO & BRANDING */}
-        <Link href="/" className="flex items-center gap-4 group shrink-0">
+        {/* LOGO */}
+        <Link href="/" className="flex items-center gap-3 group shrink-0">
           <div className="relative">
-            <div className={`p-1 border-2 transition-colors duration-500 ${borderColor}`}>
-              <img src={logoSrc} alt="Monya" className="h-10 w-auto object-contain transition-all duration-500 group-hover:scale-105" />
+            <div className={`p-1.5 border-[1px] transition-all duration-500 ${borderColor} group-hover:border-[#2683c6]/50`}>
+              <img src={logoSrc} alt="Monya" className="h-8 w-auto object-contain transition-transform duration-500 group-hover:scale-105" />
             </div>
-            <div className="absolute -top-1 -left-1 w-2 h-2 bg-[#2683c6]" />
-            <div className={`absolute -bottom-1 -right-1 w-2 h-2 transition-colors duration-500 ${isWhiteMode ? 'bg-white' : 'bg-[#1d6686]'}`} />
+            <div className="absolute -top-[1px] -left-[1px] w-1.5 h-1.5 bg-[#2683c6]" />
+            <div className={`absolute -bottom-[1px] -right-[1px] w-1.5 h-1.5 transition-colors duration-500 ${isWhiteMode ? 'bg-white' : 'bg-[#1d6686]'}`} />
           </div>
-          <div className={`flex flex-col border-l transition-colors duration-500 pl-4 ${isWhiteMode ? 'border-white/20' : 'border-zinc-200'}`}>
-            <span className={`text-2xl font-black tracking-[-0.05em] leading-none uppercase italic transition-colors duration-500 ${textColor}`}>
+          <div className="flex flex-col border-l border-white/10 pl-3">
+            <span className={`text-xl font-bold tracking-tighter uppercase italic leading-none ${textColor}`}>
               Monya<span className="text-[#2683c6]">.</span>
             </span>
-            <span className={`text-[8px] font-black uppercase tracking-[0.5em] leading-none mt-1 transition-colors duration-500 ${isWhiteMode ? 'text-white/60' : 'text-zinc-400'}`}>
+            <span className={`text-[7px] font-medium uppercase tracking-[0.4em] mt-1 opacity-50 ${textColor}`}>
               Industry
             </span>
           </div>
         </Link>
 
-        {/* 2. NAVIGATION DESKTOP */}
-        <nav className="hidden lg:flex items-center gap-6 xl:gap-10">
+        {/* NAV DESKTOP */}
+        <nav className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
                 key={link.name}
                 href={link.href}
-                className={`group relative py-2 text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-300 whitespace-nowrap 
-                  ${isActive ? 'text-[#2683c6]' : textColor} hover:text-[#2683c6]`}
+                className={`relative text-[9px] font-bold uppercase tracking-[0.15em] transition-colors duration-300 ${isActive ? 'text-[#2683c6]' : textColor} hover:text-[#2683c6]`}
               >
                 {link.name}
-                <AnimatePresence>
-                  {isActive && (
-                    <motion.div 
-                      className="absolute -bottom-2 left-0 w-full flex flex-col items-center"
-                      initial={{ opacity: 0, y: -5 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -5 }}
-                    >
-                      <span className="text-[#2683c6] text-[10px] leading-none mb-[-2px]">▲</span>
-                      <div className="w-full h-[3px] bg-[#2683c6]" />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {isActive && (
+                  <motion.span 
+                    layoutId="activeDot"
+                    className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#2683c6] rounded-full"
+                  />
+                )}
               </Link>
             );
           })}
         </nav>
 
-        {/* 3. ACTIONS */}
-        <div className="flex items-center gap-6 xl:gap-10">
+        {/* ACTIONS */}
+        <div className="flex items-center gap-5">
           <button 
-            onClick={() => sendWhatsAppMessage('devis', { 
-              clientName: "Visiteur Site", 
-              serviceName: "Audit Technique", 
-              description: "Demande d'audit technique complet" 
-            })}
-            className={`hidden sm:block px-8 py-3 text-[10px] font-black uppercase tracking-[0.2em] transition-all shadow-lg active:scale-95 ${
+            onClick={() => sendWhatsAppMessage('devis', { clientName: "Visiteur" })}
+            className={`hidden sm:block px-6 py-2.5 text-[9px] font-bold uppercase tracking-widest transition-all rounded-sm ${
               isWhiteMode ? 'bg-white text-[#0a192f] hover:bg-[#2683c6] hover:text-white' : 'bg-[#0a192f] text-white hover:bg-[#2683c6]'
             }`}
           >
-            Audit Technique
+            Audit Pro
           </button>
-
-          <button onClick={() => setIsOpen(true)} className={`p-2 transition-colors duration-500 flex items-center gap-2 ${textColor} hover:text-[#2683c6]`}>
-            <span className={`hidden lg:block text-[9px] font-black uppercase tracking-widest transition-colors ${isWhiteMode ? 'text-white/60' : 'text-zinc-400'}`}>Menu</span>
-            <Bars3BottomRightIcon className="w-8 h-8 stroke-2" />
+          <button onClick={() => setIsOpen(true)} className="group p-2 flex items-center gap-3 transition-colors">
+            <span className={`hidden lg:block text-[8px] font-bold uppercase tracking-[0.3em] opacity-40 group-hover:opacity-100 group-hover:text-[#2683c6] transition-all ${textColor}`}>Menu</span>
+            <Bars3BottomRightIcon className={`w-7 h-7 stroke-1 transition-colors duration-500 group-hover:text-[#2683c6] ${textColor}`} />
           </button>
         </div>
       </div>
 
-      {/* OVERLAY MOBILE OPTIMISÉ */}
+      {/* OVERLAY MOBILE */}
       <AnimatePresence>
         {isOpen && (
           <motion.div 
-            initial={{ x: '100%' }} 
-            animate={{ x: 0 }} 
-            exit={{ x: '100%' }} 
-            transition={{ type: "spring", damping: 30, stiffness: 200 }}
-            className="fixed inset-0 z-[200] bg-[#0a192f] flex flex-col h-screen w-screen overflow-hidden"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[200] bg-[#0a192f]/98 backdrop-blur-md flex flex-col h-screen w-screen overflow-hidden"
           >
-            {/* Header Menu */}
-            <div className="flex justify-between items-center p-6 sm:p-10 shrink-0">
-               <div className="h-10 border border-white/20 p-1 flex items-center gap-2">
+            {/* Header Overlay */}
+            <div className="flex justify-between items-center p-8 shrink-0">
+               <div className="h-8 flex items-center gap-3 opacity-60">
                  <img src="/logo/monya-white.png" alt="Monya" className="h-full object-contain" />
-                 <span className="text-white text-[9px] font-black uppercase tracking-[0.3em] italic border-l border-white/20 pl-2">Industry</span>
+                 <span className="text-white text-[8px] font-bold uppercase tracking-[0.5em] italic border-l border-white/20 pl-3">Industry</span>
                </div>
-               <button onClick={() => setIsOpen(false)} className="text-white p-2 border border-white/10 hover:bg-white hover:text-[#0a192f] transition-all">
-                 <XMarkIcon className="w-8 h-8" />
+               <button onClick={() => setIsOpen(false)} className="group flex items-center gap-3">
+                 <span className="text-white text-[8px] font-bold uppercase tracking-widest opacity-40 group-hover:opacity-100 transition-all">Fermer</span>
+                 <div className="p-2 border border-white/10 group-hover:border-[#2683c6]/50 transition-all">
+                    <XMarkIcon className="w-6 h-6 text-white group-hover:text-[#2683c6] transition-colors duration-500" />
+                 </div>
                </button>
             </div>
 
-            {/* Liens de navigation - Scrollable si nécessaire */}
-            <div className="flex-1 overflow-y-auto px-6 sm:px-10 py-4">
-              <div className="flex flex-col gap-4 sm:gap-6">
+            {/* Navigation centrale */}
+            <div className="flex-1 overflow-y-auto px-10 pb-40 flex flex-col justify-center">
+              <div className="flex flex-col gap-6">
                 {navLinks.map((link, i) => {
                   const isActive = pathname === link.href;
                   return (
-                    <motion.div key={link.name} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}>
+                    <motion.div key={link.name} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}>
                       <Link href={link.href} onClick={() => setIsOpen(false)}
-                        className={`text-3xl sm:text-5xl md:text-6xl font-black uppercase italic tracking-tighter transition-all inline-block
-                          ${isActive ? 'text-[#2683c6]' : 'text-white'}`}
+                        className={`relative text-3xl sm:text-5xl font-light uppercase tracking-tighter transition-all inline-flex items-center
+                          ${isActive ? 'text-[#2683c6] pl-6' : 'text-white/60 hover:text-white hover:pl-6'}`}
                       >
-                        <div className="flex items-center gap-3">
-                          {link.name}<span className="text-[#2683c6]">.</span>
-                        </div>
                         {isActive && (
-                          <motion.div 
-                            layoutId="activeTabMobile"
-                            className="h-[4px] bg-[#2683c6] mt-1 w-16 sm:w-24"
-                            initial={{ width: 0 }}
-                            animate={{ width: '100%' }}
+                          <motion.span 
+                            layoutId="activeDotMobile"
+                            className="absolute left-0 w-2 h-2 bg-[#2683c6] rounded-full"
                           />
                         )}
+                        {link.name}
                       </Link>
                     </motion.div>
                   );
@@ -172,17 +152,23 @@ export default function Header() {
               </div>
             </div>
 
-            {/* Footer de l'Overlay - Toujours visible en bas */}
-            <div className="p-6 sm:p-10 bg-[#071120] border-t border-white/10 shrink-0">
-              <div className="grid grid-cols-2 gap-6">
-                <div className="text-white font-bold tracking-tighter">
-                  <p className="text-[#2683c6] text-[8px] sm:text-[10px] uppercase mb-1 font-black tracking-widest">Ligne Directe</p>
-                  <p className="text-xs sm:text-base">+237 677 092 043</p>
+            {/* Pied de page furtif */}
+            <div className="absolute bottom-8 left-8 right-8 flex flex-col gap-6">
+              <div className="flex justify-between items-end border-t border-white/5 pt-6">
+                <div className="flex flex-col gap-1">
+                  <span className="text-[#2683c6] text-[7px] font-black uppercase tracking-[0.3em]">Support</span>
+                  <span className="text-white/80 text-xs font-medium">+237 677 092 043</span>
                 </div>
-                <div className="text-right text-white font-bold tracking-tighter">
-                  <p className="text-[#2683c6] text-[8px] sm:text-[10px] uppercase mb-1 font-black tracking-widest">Base Opérationnelle</p>
-                  <p className="italic uppercase text-[9px] sm:text-xs leading-tight">Douala, Cameroun <br/> <span className="text-white/40">BP 8838</span></p>
+                <div className="flex flex-col gap-1 text-right">
+                  <span className="text-[#2683c6] text-[7px] font-black uppercase tracking-[0.3em]">Hq Region</span>
+                  <span className="text-white/40 text-[9px] font-medium uppercase tracking-tighter">Douala, CM — BP 8838</span>
                 </div>
+              </div>
+              
+              <div className="flex justify-between items-center opacity-20">
+                <div className="h-[1px] flex-1 bg-white" />
+                <span className="px-4 text-[6px] text-white uppercase tracking-[1em] whitespace-nowrap">Monya Industry</span>
+                <div className="h-[1px] flex-1 bg-white" />
               </div>
             </div>
           </motion.div>
