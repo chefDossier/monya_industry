@@ -33,7 +33,7 @@ export default function Footer() {
         <div 
           className="w-full h-full" 
           style={{ 
-            backgroundImage: `url('/pattern-monya.png')`, // Exportez la page 1 de P1.pdf en PNG
+            backgroundImage: `url('/logo/pattern-monya.png')`, // Exportez la page 1 de P1.pdf en PNG
             backgroundSize: '400px',
             backgroundRepeat: 'repeat'
           }} 
