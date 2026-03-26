@@ -51,7 +51,7 @@ export default function Footer() {
                 Monya<span className="text-[#2683c6]">.</span>
               </span>
               <span className="text-[9px] font-black uppercase tracking-[0.6em] leading-none mt-1 text-white/40 group-hover:text-[#2683c6]/60 transition-colors">
-                Industry
+                Industrie
               </span>
             </Link>
             <p className="text-zinc-400 text-sm leading-relaxed font-medium">
