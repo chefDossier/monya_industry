@@ -67,6 +67,7 @@ export default function TeamSection() {
                     src={item.image}
                     alt={item.title}
                     fill
+                    sizes='100'
                     className="object-cover transition-transform duration-1000 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-[#0a192f]/10 group-hover:bg-transparent transition-colors duration-500" />
