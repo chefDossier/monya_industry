@@ -21,6 +21,7 @@ export default function Home() {
         primaryBtnHref="/products"
         secondaryBtnText="Expertise Technique"
         secondaryBtnHref="/contact"
+        isMain={true}
       />
       
       {/* 2. Les Services */}

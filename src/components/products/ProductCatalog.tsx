@@ -5,7 +5,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { PRODUCTS, CATEGORIES } from '../../datas/product';
 import ProductModal from './ProductModal';
-import { Product } from '@/types/product'; 
+import { Product } from '@/types/product';
+
+// Optimisation Cloudinary : On génère une URL légère dès le départ
+const getOptimizedUrl = (url: string) => {
+  if (!url.includes('cloudinary.com')) return url;
+  return url.replace('/upload/', '/upload/f_auto,q_auto,w_800/');
+};
 
 export default function ProductCatalog() {
   const [activeTab, setActiveTab] = useState('all');
@@ -37,16 +43,9 @@ export default function ProductCatalog() {
         <div className="mt-4 h-1.5 w-12 bg-[#2589b0]" /> 
       </div>
 
-      {/* FILTRE AVEC INDICATEURS VISIBLES */}
+      {/* FILTRE */}
       <div className="sticky top-[60px] z-40 mb-20 w-full border-y border-zinc-100 bg-white/70 backdrop-blur-2xl">
         <div className="max-w-7xl mx-auto px-6 relative overflow-hidden">
-          
-          {/* Ombre de gauche (Indicateur de scroll précédent) */}
-          <div className="absolute left-0 top-0 bottom-0 w-16 z-20 pointer-events-none bg-gradient-to-r from-white via-white/80 to-transparent md:hidden" />
-          
-          {/* Ombre de droite (Indicateur de scroll suivant) - Très visible */}
-          <div className="absolute right-0 top-0 bottom-0 w-20 z-20 pointer-events-none bg-gradient-to-l from-white via-white/90 to-transparent md:hidden" />
-
           <div className="flex items-center justify-between py-4 overflow-x-auto no-scrollbar scroll-smooth">
             <div className="flex items-center gap-2 min-w-max">
               {CATEGORIES.map((cat) => {
@@ -55,14 +54,13 @@ export default function ProductCatalog() {
                   <button
                     key={cat.id}
                     onClick={() => setActiveTab(cat.id)}
-                    className="relative px-6 py-3 transition-all duration-500 group border border-transparent"
+                    className="relative px-6 py-3 transition-all duration-500 group"
                   >
                     <span className={`relative z-10 text-[10px] font-black uppercase tracking-[0.2em] transition-colors duration-300 ${
                       isActive ? 'text-white' : 'text-[#0a192f]/50 group-hover:text-[#0a192f]'
                     }`}>
                       {cat.label}
                     </span>
-
                     {isActive && (
                       <motion.div
                         layoutId="activePillFull"
@@ -70,15 +68,10 @@ export default function ProductCatalog() {
                         transition={{ type: "spring", bounce: 0, duration: 0.4 }}
                       />
                     )}
-                    
-                    {!isActive && (
-                      <div className="absolute inset-0 bg-zinc-100/0 group-hover:bg-zinc-50 transition-colors duration-300" />
-                    )}
                   </button>
                 );
               })}
             </div>
-
             <div className="hidden md:flex items-center gap-4 text-[#2589b0]/40 ml-10 border-l border-zinc-100 pl-8">
               <span className="text-[9px] font-black uppercase tracking-widest italic">
                 {filteredProducts.length} Références
@@ -90,31 +83,36 @@ export default function ProductCatalog() {
 
       {/* GRILLE DE PRODUITS */}
       <div className="max-w-7xl mx-auto px-6 pb-32">
-        <motion.div 
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12"
-        >
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
           <AnimatePresence mode='popLayout'>
-            {filteredProducts.map((product) => (
+            {filteredProducts.map((product, index) => (
               <motion.div
                 key={product.id}
                 layout
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.4 }}
                 className="group cursor-pointer"
                 onClick={() => setSelectedProduct(product)}
               >
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#f9fafb] border border-zinc-100 transition-all duration-700 group-hover:border-[#2589b0]/30 group-hover:shadow-[20px_20px_0px_rgba(37,137,176,0.05)]">
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a192f]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-10" />
+                {/* Conteneur d'image avec Lazy Loading */}
+                <div className="relative aspect-[4/5] overflow-hidden bg-zinc-50 border border-zinc-100 transition-all duration-700 group-hover:shadow-xl">
+                  
                   <Image
-                    src={product.image}
+                    src={getOptimizedUrl(product.image)}
                     alt={product.name}
                     fill
-                    className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                    className="object-cover transition-transform duration-1000 group-hover:scale-110"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    // Les 3 premières images chargent immédiatement, les autres en lazy loading
+                    priority={index < 3}
+                    loading={index < 3 ? undefined : "lazy"}
+                    unoptimized={true} // Évite le timeout du serveur Next.js
                   />
+
+                  {/* Overlay subtil au hover (n'empêche pas l'image de charger) */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a192f]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
                 </div>
 
                 <div className="mt-8 px-1">
@@ -131,11 +129,11 @@ export default function ProductCatalog() {
                     {product.description}
                   </p>
                   <div className="flex items-center justify-between pt-6 border-t border-zinc-100">
-                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#0a192f]/40 group-hover:text-[#0a192f] transition-colors">
+                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#0a192f]/40 group-hover:text-[#0a192f]">
                       Fiche technique
                     </span>
-                    <div className="w-12 h-12 bg-zinc-100 flex items-center justify-center text-[#0a192f] group-hover:bg-[#2589b0] group-hover:text-white transition-all duration-300">
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div className="w-10 h-10 bg-zinc-100 flex items-center justify-center text-[#0a192f] group-hover:bg-[#2589b0] group-hover:text-white transition-all duration-300">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                       </svg>
                     </div>

@@ -18,7 +18,7 @@ export default function FinalCTA() {
         >
           {/* Image de fond avec Next.js Image */}
           <Image
-            src="/about/cta.jpg" // Assure-toi que l'extension est correcte (.jpg, .png, etc.)
+            src="https://res.cloudinary.com/dhfasi2fh/image/upload/v1777985093/cta_am8mv8.jpg" // Assure-toi que l'extension est correcte (.jpg, .png, etc.)
             alt="Monya Industrie Infrastructure"
             fill
             className="object-cover transition-transform duration-1000 hover:scale-105"

@@ -26,7 +26,7 @@ export default function ExpertiseSection() {
           >
             <div className="relative z-10 rounded-[3rem] overflow-hidden shadow-2xl">
               <img 
-                src="/about/worker.jpg" // Assure-toi d'avoir cette image sans fond si possible
+                src="https://res.cloudinary.com/dhfasi2fh/image/upload/v1777993516/WhatsApp_Image_2026-05-04_at_13.33.12_cbqvcy.jpg" // Assure-toi d'avoir cette image sans fond si possible
                 alt="Équipements Gaziers Monya"
                 className="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700"
               />

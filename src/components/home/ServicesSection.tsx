@@ -11,28 +11,28 @@ const services = [
     title: "Protection contre l'incendie",
     description: "Installation et maintenance rigoureuse de vos systèmes de lutte contre l'incendie. Nous fournissons des équipements certifiés adaptés aux environnements à risques.",
     icon: <FireIcon className="w-6 h-6" />,
-    image: "/product/images-TUYAUX-INCENDIE-ET-RACCORDS-1.jpg",
+    image: "https://res.cloudinary.com/dhfasi2fh/image/upload/v1777988763/incendie_1_sxfjnv.png",
     accent: "Expertise, Pose de canalisation, Vérification, Recharge."
   },
   {
     title: "Secteur Médical",
     description: "Spécialistes de la distribution de fluides médicaux, nos techniciens assurent la conformité et la sécurité des installations de santé.",
     icon: <BeakerIcon className="w-6 h-6" />,
-    image: "/product/monya-indus-2-1024x682.jpg",
+    image: "https://res.cloudinary.com/dhfasi2fh/image/upload/v1777990311/medical_l1hxwm.png",
     accent: "Ingénierie d'assistance, SAV, Installation réseaux médicaux."
   },
   {
     title: "Soudage de Précision",
     description: "Maintenance de pointe pour postes à souder et installation de réseaux de gaz techniques pour machines automatiques.",
     icon: <ShieldCheckIcon className="w-6 h-6" />,
-    image: "/product/welding-monya-industries-e-1024x682.jpg",
+    image: "https://res.cloudinary.com/dhfasi2fh/image/upload/v1777991122/soudure_kjbl80.png",
     accent: "Maintenance préventive, Installation de réseaux, Assistance."
   },
   {
     title: "Formation Technique",
     description: "Transmission de savoir-faire à travers des formations certifiantes en sécurité incendie, soudage et gestion de projet industrielle.",
     icon: <AcademicCapIcon className="w-6 h-6" />,
-    image: "/product/formation-monya-industrie-1024x682.jpg",
+    image: "https://res.cloudinary.com/dhfasi2fh/image/upload/v1777992794/it_ylwu0l.png",
     accent: "Management, Qualité, Sécurité, Pratiques théoriques."
   }
 ];

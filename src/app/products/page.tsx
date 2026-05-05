@@ -17,7 +17,7 @@ export default function ProductsPage() {
           </>
         }
         description="De la fourniture de gaz médicaux à la protection incendie, nous équipons les leaders de l'industrie avec les standards les plus exigeants du marché."
-        imagePath="/hero/products-hero.jpg"
+        imagePath="https://res.cloudinary.com/dhfasi2fh/image/upload/v1777985765/hero_product_dtvkvd.jpg"
         badgeText="Notre Catalogue"
       />
 

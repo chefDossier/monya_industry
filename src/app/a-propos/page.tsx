@@ -16,7 +16,7 @@ export default function AboutPage() {
           </>
         }
         description="Depuis notre siège à Douala, Monya Industrie s'impose comme le partenaire de confiance pour la sécurité incendie et la maintenance de haute précision."
-        imagePath="/hero/hero.jpg"
+        imagePath="https://res.cloudinary.com/dhfasi2fh/image/upload/v1777993873/about_nj0jea.jpg"
         badgeText="Notre Identité"
       />
 

@@ -1,134 +1,133 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { EnvelopeIcon } from '@heroicons/react/24/outline';
+import Image from 'next/image';
+import Link from 'next/link';
 
-const team = [
+const insights = [
   {
-    name: "Mounir Mohamed",
-    role: "Directeur Technique",
-    specialty: "Expertise Gazière & Cryogénie",
-    image: "/about/team/wo1.jpg", // À placer dans public/about/team/
-    linkedin: "#"
+    title: "La Vision de la Direction",
+    subtitle: "NYAME — PDG",
+    description: "L'innovation industrielle n'est pas seulement une question de machines, c'est un engagement envers la sécurité et l'excellence locale. Notre mission est de transformer chaque défi technique en une solution durable pour l'Afrique.",
+    image: "https://res.cloudinary.com/dhfasi2fh/image/upload/v1777995330/WhatsApp_Image_2026-05-05_at_16.33.50_1_bdu3xl.jpg", // Image du PDG
+    accent: "Le leadership par l'expertise."
   },
   {
-    name: "Maxwell Fonou",
-    role: "Responsable Maintenance",
-    specialty: "Systèmes de Sécurité Incendie",
-    image: "/about/team/wo2.jpg",
-    linkedin: "#"
-  },
-  {
-    name: "Rukiel",
-    role: "Ingénieur Fluides",
-    specialty: "Réseaux Médicaux & Gaz",
-    image: "/about/team/wo3.jpg",
-    linkedin: "#"
-  },
-  {
-    name: "Madame Edith",
-    role: "Coordination Projets",
-    specialty: "Gestion Clientèle & Qualité",
-    image: "/about/team/wo4.jpg",
-    linkedin: "#"
-  },
-  {
-    name: "Maxwell Fonou",
-    role: "Responsable Maintenance",
-    specialty: "Systèmes de Sécurité Incendie",
-    image: "/about/team/h1.jpg",
-    linkedin: "#"
-  },
-  {
-    name: "Rukiel",
-    role: "Ingénieur Fluides",
-    specialty: "Réseaux Médicaux & Gaz",
-    image: "/about/team/h2.jpg",
-    linkedin: "#"
-  },
-  {
-    name: "Madame Edith",
-    role: "Coordination Projets",
-    specialty: "Gestion Clientèle & Qualité",
-    image: "/about/team/h1.jpg",
-    linkedin: "#"
+    title: "La Force du Collectif",
+    subtitle: "Notre Équipe Interdisciplinaire",
+    description: "Ingénieurs, techniciens et coordinateurs : nos talents unissent leurs forces pour garantir une réactivité sans faille. C'est cette synergie qui fait de Monya Industrie le partenaire de confiance des plus grands chantiers.",
+    image: "https://res.cloudinary.com/dhfasi2fh/image/upload/v1777995362/WhatsApp_Image_2026-05-05_at_16.33.50_2_hamq55.jpg", // Image de l'équipe
+    accent: "L'humain au cœur du système."
   }
 ];
 
 export default function TeamSection() {
   return (
-    <section className="py-24 bg-zinc-50/50">
+    <section className="py-32 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         
-        {/* Header de section */}
-        <div className="mb-20 text-center">
-          <h2 className="text-[#2589b0] font-black text-[10px] uppercase tracking-[0.4em] mb-4">
+        {/* Header Minimaliste */}
+        <div className="mb-24">
+          <motion.h2 
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="text-[#2589b0] font-black text-[10px] uppercase tracking-[0.5em] mb-6"
+          >
             Capital Humain
-          </h2>
-          <h3 className="text-4xl md:text-5xl font-black text-[#0a192f] tracking-tight">
-            L&apos;expertise derrière <br />
-            <span className="text-zinc-400">chaque solution.</span>
-          </h3>
+          </motion.h2>
+          <motion.h3 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-5xl md:text-6xl font-black text-[#0a192f] tracking-tighter leading-none"
+          >
+            L&apos;excellence incarnée par <br />
+            <span className="text-zinc-300 italic">nos experts.</span>
+          </motion.h3>
         </div>
 
-        {/* Grille de l'équipe */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {team.map((member, index) => (
-            <motion.div
+        {/* Section Duale (PDG & Equipe) */}
+        <div className="space-y-32">
+          {insights.map((item, index) => (
+            <div 
               key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="group relative"
+              className={`flex flex-col ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} gap-16 items-center`}
             >
-              {/* Carte Photo */}
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-zinc-200 shadow-xl shadow-zinc-200/50">
-                <img 
-                  src={member.image} 
-                  alt={member.name}
-                  className="h-full w-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110"
-                />
-                
-                {/* Overlay au survol */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a192f] via-transparent to-transparent opacity-0 group-hover:opacity-90 transition-opacity duration-500 flex flex-col justify-end p-8">
-                  <p className="text-[#2589b0] text-[10px] font-black uppercase tracking-widest mb-2">
-                    Expertise
-                  </p>
-                  <p className="text-white text-sm font-medium leading-relaxed mb-6">
-                    {member.specialty}
-                  </p>
-                  <div className="flex gap-4">
-                     <a href={member.linkedin} className="p-2 bg-white/10 rounded-lg hover:bg-[#2589b0] transition-colors">
-                       <span className="text-white text-[10px] font-bold">LinkedIn</span>
-                     </a>
-                     <button className="p-2 bg-white/10 rounded-lg hover:bg-white/20 transition-colors">
-                       <EnvelopeIcon className="w-4 h-4 text-white" />
-                     </button>
-                  </div>
+              {/* Image avec biseau caractéristique */}
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                className="relative flex-1 w-full aspect-[16/10] md:aspect-square group"
+              >
+                <div className="absolute inset-0 bg-[#2589b0] translate-x-4 translate-y-4 transition-transform group-hover:translate-x-2 group-hover:translate-y-2 duration-500" />
+                <div className="relative h-full w-full overflow-hidden border border-zinc-100">
+                  <Image 
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-[#0a192f]/10 group-hover:bg-transparent transition-colors duration-500" />
                 </div>
-              </div>
+              </motion.div>
 
-              {/* Infos fixes sous la carte */}
-              <div className="mt-6 text-center">
-                <h4 className="text-xl font-black text-[#0a192f] tracking-tight">
-                  {member.name}
-                </h4>
-                <p className="text-[#1a5f7a] text-[10px] font-black uppercase tracking-[0.2em] mt-1">
-                  {member.role}
+              {/* Texte descriptif */}
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 }}
+                className="flex-1 space-y-8"
+              >
+                <div className="space-y-2">
+                  <p className="text-[#2589b0] font-black text-xs uppercase tracking-widest italic">
+                    {item.subtitle}
+                  </p>
+                  <h4 className="text-4xl font-black text-[#0a192f] tracking-tight uppercase leading-none">
+                    {item.title}
+                  </h4>
+                </div>
+                
+                <p className="text-zinc-500 text-lg leading-relaxed font-medium">
+                  &quot;{item.description}&quot;
                 </p>
-              </div>
-            </motion.div>
+
+                <div className="pt-6 border-t border-zinc-100 inline-block">
+                  <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#0a192f]">
+                    {item.accent}
+                  </span>
+                </div>
+              </motion.div>
+            </div>
           ))}
         </div>
 
-        {/* Note de recrutement discrète */}
-        <div className="mt-20 text-center">
-          <p className="text-zinc-400 text-sm">
-            Vous souhaitez rejoindre l&apos;aventure Monya Industrie ? 
-            <button className="ml-2 text-[#2589b0] font-bold hover:underline">Découvrez nos opportunités →</button>
-          </p>
-        </div>
+        {/* Footer d'appel à l'action */}
+        <motion.div 
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="mt-32 p-12 bg-[#0a192f] text-center relative overflow-hidden"
+        >
+          <div className="relative z-10">
+            <h5 className="text-white text-2xl font-black uppercase italic tracking-tighter mb-6">
+              Prêt à collaborer avec les meilleurs ?
+            </h5>
+            <Link 
+              href="/contact"
+              className="inline-block px-10 py-4 bg-[#2589b0] text-white text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-[#0a192f] transition-all duration-300"
+            >
+              Contactez notre bureau technique
+            </Link>
+          </div>
+          {/* Filigrane décoratif */}
+          <span className="absolute -bottom-10 -right-10 text-9xl font-black text-white/[0.03] pointer-events-none select-none uppercase italic">
+            Monya
+          </span>
+        </motion.div>
+
       </div>
     </section>
   );
