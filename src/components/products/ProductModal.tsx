@@ -22,6 +22,21 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
     return () => { document.body.style.overflow = 'unset'; };
   }, [product]);
 
+  // Fonction de redirection WhatsApp
+  const handleWhatsAppRedirect = () => {
+    if (!product) return;
+
+    // Remplace par ton vrai numéro (format international sans le +)
+    const phoneNumber = "+237677092043"; 
+    const message = `Bonjour Monya Industrie, je souhaite obtenir un devis pour le produit suivant : ${product.name}.`;
+    
+    // Encodage du message pour l'URL
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+
+    window.open(whatsappUrl, '_blank');
+  };
+
   if (!product) return null;
 
   return (
@@ -40,7 +55,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
           className="bg-white w-full h-full md:h-auto md:max-w-6xl shadow-2xl relative overflow-y-auto md:overflow-hidden border-none md:border md:border-zinc-200"
           onClick={(e) => e.stopPropagation()}
         >
-          {/* Bouton Fermer - Style Brut & Ancré */}
+          {/* Bouton Fermer */}
           <button 
             onClick={onClose} 
             className="absolute top-0 right-0 p-4 bg-[#0a192f] text-white hover:bg-[#2589b0] transition-colors z-[110]"
@@ -50,26 +65,20 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
 
           <div className="flex flex-col md:flex-row min-h-full md:min-h-[600px]">
             
-            {/* 1. Zone Image - CALIBRAGE PRÉCIS */}
+            {/* 1. Zone Image */}
             <div className="w-full md:w-[45%] bg-[#fcfcfc] flex flex-col border-b md:border-b-0 md:border-r border-zinc-100">
-              
-              {/* Image avec Overlay Pro */}
               <div className="relative w-full aspect-square overflow-hidden group border-b border-zinc-100">
                 <Image
-                src={product.image}
-                alt={product.name}
-                fill
-                className="object-cover transition-transform duration-1000 group-hover:scale-105"
-                // Si tu as 2 colonnes sur Desktop : 45vw est bien.
-                // Si tu as 3 colonnes sur Desktop : utilise 33vw.
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                // N'utilise priority que pour le "Hero" ou les premiers items
-                
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, 45vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a192f]/5 to-transparent pointer-events-none" />
               </div>
 
-              {/* MENTIONS BAS DE PAGE - CORRIGÉES (Fini le chevauchement) */}
+              {/* MENTIONS BAS DE PAGE */}
               <div className="p-6 md:p-8 flex flex-wrap items-center gap-x-8 gap-y-3">
                 <div className="flex items-center gap-2">
                   <BuildingOfficeIcon className="w-4 h-4 text-[#2589b0]" />
@@ -77,7 +86,6 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
                     Made in CEMAC
                   </span>
                 </div>
-                
                 <div className="flex items-center gap-2">
                   <CheckCircleIcon className="w-4 h-4 text-[#2589b0]" />
                   <span className="text-[10px] font-black uppercase tracking-[0.15em] text-[#0a192f] whitespace-nowrap">
@@ -121,9 +129,13 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
                 </div>
               </div>
 
-              {/* ACTIONS - Massives et Alignées */}
+              {/* ACTIONS */}
               <div className="flex flex-col sm:flex-row items-stretch gap-4 mt-auto pt-12 border-t border-zinc-100">
-                <button className="flex-1 bg-[#0a192f] text-white py-5 px-8 text-[11px] font-black uppercase tracking-[0.2em] hover:bg-[#2589b0] transition-all duration-300 shadow-xl shadow-[#0a192f]/10 active:scale-[0.98]">
+                {/* BOUTON MODIFIÉ ICI */}
+                <button 
+                  onClick={handleWhatsAppRedirect}
+                  className="flex-1 bg-[#0a192f] text-white py-5 px-8 text-[11px] font-black uppercase tracking-[0.2em] hover:bg-[#2589b0] transition-all duration-300 shadow-xl shadow-[#0a192f]/10 active:scale-[0.98]"
+                >
                   Demander un devis
                 </button>
                 
