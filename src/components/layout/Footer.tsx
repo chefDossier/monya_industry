@@ -62,7 +62,7 @@ export default function Footer() {
 
           {/* Colonne 2 : Solutions (Bleu Horizon) */}
           <div>
-            <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-[#2683c6] mb-8 flex items-center gap-2">
+            <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-white mb-8 flex items-center gap-2">
               <span className="w-4 h-[2px] bg-[#2683c6]" />
               Solutions
             </h4>
@@ -79,7 +79,7 @@ export default function Footer() {
 
           {/* Colonne 3 : Compagnie (Bleu Horizon) */}
           <div>
-            <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-[#2683c6] mb-8 flex items-center gap-2">
+            <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-white mb-8 flex items-center gap-2">
               <span className="w-4 h-[2px] bg-[#2683c6]" />
               Compagnie
             </h4>
@@ -96,7 +96,7 @@ export default function Footer() {
 
           {/* Colonne 4 : Siège Social (Bleu Lagune) */}
           <div>
-            <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-[#1d6686] mb-8 flex items-center gap-2">
+            <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-white mb-8 flex items-center gap-2">
               <span className="w-4 h-[2px] bg-[#1d6686]" />
               Siège Social
             </h4>
@@ -116,7 +116,7 @@ export default function Footer() {
                 </div>
                 <div className="flex flex-col italic font-black text-white text-sm tracking-tight">
                   <span>+237 677 092 043</span>
-                  <span className="text-[#1d6686]">+237 659 458 230</span>
+                  <span className="text-white">+237 659 458 230</span>
                 </div>
               </li>
               <li className="flex gap-4 group">
