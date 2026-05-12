@@ -39,8 +39,7 @@ export default function Header() {
 
   const isWhiteMode = isHeroPage && !scrolled;
   const textColor = isWhiteMode ? 'text-white' : 'text-[#0a192f]';
-  const borderColor = isWhiteMode ? 'border-white/20' : 'border-[#0a192f]/10';
-  const logoSrc = isWhiteMode ? '/logo/monya-white.png' : '/logo/monya-logo.png';
+  const logoSrc = isWhiteMode ? '/logo/monya-logo.png' : '/logo/monya-logo.png';
 
   return (
     <header className={`fixed top-0 z-[100] w-full transition-all duration-700 ${
@@ -50,15 +49,15 @@ export default function Header() {
         
         {/* LOGO */}
         <Link href="/" className="flex items-center gap-3 group shrink-0">
-          <div className="relative">
-            <div className={`p-1.5 border-[1px] transition-all duration-500 ${borderColor} group-hover:border-[#2683c6]/50`}>
-              <img src={logoSrc} alt="Monya" className="h-8 w-auto object-contain transition-transform duration-500 group-hover:scale-105" />
-            </div>
-            <div className="absolute -top-[1px] -left-[1px] w-1.5 h-1.5 bg-[#2683c6]" />
-            <div className={`absolute -bottom-[1px] -right-[1px] w-1.5 h-1.5 transition-colors duration-500 ${isWhiteMode ? 'bg-white' : 'bg-[#1d6686]'}`} />
+          <div className="relative flex items-center justify-center">
+            <img 
+              src={logoSrc} 
+              alt="Monya" 
+              className="h-9 w-auto object-contain transition-transform duration-500 group-hover:scale-105" 
+            />
           </div>
           <div className="flex flex-col border-l border-white/10 pl-3">
-            <span className={`text-xl font-bold tracking-tighter uppercase italic leading-none ${textColor}`}>
+            <span className={`text-xl font-bold tracking-tighter uppercase leading-none ${textColor}`}>
               Monya<span className="text-[#2683c6]">.</span>
             </span>
             <span className={`text-[7px] font-medium uppercase tracking-[0.4em] mt-1 opacity-50 ${textColor}`}>
