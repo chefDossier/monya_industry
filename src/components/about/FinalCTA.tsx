@@ -35,7 +35,7 @@ export default function FinalCTA() {
             </h2>
             
             <p className="text-3xl md:text-5xl font-black text-white tracking-tight mb-8 leading-[1.1]">
-              Propulsez votre infrastructure dans une <span className="text-white/60 italic font-serif">nouvelle dimension.</span>
+              Propulsez votre infrastructure dans une <span className="">nouvelle dimension.</span>
             </p>
 
             <p className="text-zinc-300 text-lg mb-12 max-w-xl mx-auto font-medium">
